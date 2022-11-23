@@ -64,4 +64,14 @@ The rewards vault must have approved the factory to transfer (ERC20 token transf
 The staking pool requests that the factory transfer tokens from the rewards vault to the user on an unstake of rewarded tokens.
 This makes it so the rewards vault only needs to approve the factory to transfer tokens.
 
+# Considerations and Technical Shortcomings
 
+## Lacking Events
+
+We have identified that the events emitted by zStake are lacking in some areas.
+Since zStake works with internal "deposits" it would be incredibly useful to know what stake/unstake events are affecting which deposits.
+Unfortunately the stake/unstake events do not emit deposit id, making it difficult to extract the deposit id (and impossible from unstake events alone.)
+
+## Deposit Concept
+
+The deposit concept is confusing to some users and adds a layer of complexity which some may wish to avoid.
